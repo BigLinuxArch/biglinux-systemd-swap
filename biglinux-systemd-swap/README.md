@@ -152,3 +152,4 @@ sudo systemctl enable --now systemd-swap
   update-grub
   mkinitcpio -P
   ```
+
