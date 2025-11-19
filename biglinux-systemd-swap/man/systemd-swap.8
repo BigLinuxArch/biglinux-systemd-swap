@@ -1,0 +1,32 @@
+.TH SYSTEMD-SWAP 8 "NOVEMBER 2020" 4.4 systemd-swap
+.\" disable french spacing
+.ss 12 0
+.SH NAME
+systemd-swap \- Script for creating hybrid swap space from zram swaps, swap files and swap partitions.
+.SH SYNOPSIS
+.B systemd-swap [-h]
+.I start|stop|status|compression
+.SH DESCRIPTION
+systemd-swap manages the configuration of
+.B zram
+and
+.BR zswap ,
+allows for setting up swap files based on current memory usage through
+.B swapfc
+and allows for enabling existing swap files and partitions through
+.BR swapd .
+.SH OPTIONS
+.IP start
+Starts systemd-swap.
+.IP stop
+Stops systemd-swap.
+.IP status
+Prints the status of systemd-swap; modules being used and their statuses.
+.IP compression
+Prints compression algorithms currently loaded by the kernel.
+.SH AUTHORS
+Vilgot Fredenberg <vilgot@fredenberg.xyz>
+.br
+Oliver Old <oliver.old@outlook.com>
+.SH "SEE ALSO"
+.BR swap.conf (5)

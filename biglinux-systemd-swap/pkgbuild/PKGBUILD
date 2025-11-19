@@ -1,0 +1,26 @@
+# Maintainer: Barnabé <barnabedikartola@gmail.com>
+
+pkgname=biglinux-systemd-swap
+pkgver=$(date +%y.%m.%d)
+pkgrel=$(date +%H%M)
+pkgdesc="Script for creating hybrid swap space from zram swaps, swap files and swap partitions - biglinux fork"
+arch=('any')
+url="https://github.com/biglinux/biglinux-systemd-swap"
+license=('GPL3')
+depends=('python' 'python-systemd' 'python-sysv_ipc' 'util-linux')
+makedepends=('git')
+provides=('systemd-swap')
+conflicts=('systemd-swap-git' 'systemd-swap' 'cfs-zen-tweaks')
+backup=('etc/systemd/swap.conf')
+source=("git+${url}.git")
+sha256sums=('SKIP')
+replaces=('auto-zram-and-swappiness' 'systemd-oomd-defaults')
+install=pkgbuild.install
+
+package() {
+    cd ${srcdir}/${pkgname}
+    make DESTDIR="$pkgdir" install
+    cp "${srcdir}/${pkgname}/src/pre-systemd-swap" "${pkgdir}/usr/bin/"
+    cp "${srcdir}/${pkgname}/src/auto-hugepages" "${pkgdir}/usr/bin/"
+    cp "${srcdir}/${pkgname}/include/pre-systemd-swap.service" "${pkgdir}/usr/lib/systemd/system/"
+}
