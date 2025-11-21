@@ -1,8 +1,8 @@
 # Maintainer: Barnabé <barnabedikartola@gmail.com>
 
 pkgname=biglinux-systemd-swap
-pkgver=$(date +%y.%m.%d)
-pkgrel=$(date +%H%M)
+pkgver=25.07.19
+pkgrel=2236
 pkgdesc="Script for creating hybrid swap space from zram swaps, swap files and swap partitions - biglinux fork"
 arch=('any')
 url="https://github.com/biglinux/biglinux-systemd-swap"
@@ -12,7 +12,7 @@ makedepends=('git')
 provides=('systemd-swap')
 conflicts=('systemd-swap-git' 'systemd-swap' 'cfs-zen-tweaks')
 backup=('etc/systemd/swap.conf')
-source=("git+${url}.git")
+source=("git+${url}.git#branch=stable-2025-07-19_19-33")
 sha256sums=('SKIP')
 replaces=('auto-zram-and-swappiness' 'systemd-oomd-defaults')
 install=pkgbuild.install
